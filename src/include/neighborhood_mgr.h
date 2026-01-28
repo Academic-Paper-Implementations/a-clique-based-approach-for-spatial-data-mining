@@ -57,5 +57,5 @@ public:
     void printResults() const;
 
     // Helper for IDSTree
-    std::vector<InstanceId> getBigNeighbors(const InstanceId& id) const;
+    std::vector<instanceID> getBigNeighbors(const instanceID& id) const;
 };

@@ -1,30 +1,26 @@
 #include "utils.h"
 #include <algorithm>
 #include <vector>
+#include <iostream>
 
-std::vector<InstanceId> getIntersection(const std::vector<InstanceId>& v1, const std::vector<InstanceId>& v2) {
+std::vector<instanceID> getIntersection(const std::vector<instanceID>& v1, const std::vector<instanceID>& v2) {
     // Make copies to sort
-    std::vector<InstanceId> sorted_v1 = v1;
-    std::vector<InstanceId> sorted_v2 = v2;
+    std::vector<instanceID> sorted_v1 = v1;
+    std::vector<instanceID> sorted_v2 = v2;
 
     std::sort(sorted_v1.begin(), sorted_v1.end());
     std::sort(sorted_v2.begin(), sorted_v2.end());
 
-    std::vector<InstanceId> intersection;
+    std::vector<instanceID> intersection;
     // Pre-allocate worst case size is technically min(v1, v2) but usually small
     intersection.reserve(std::min(sorted_v1.size(), sorted_v2.size()));
 
     std::set_intersection(sorted_v1.begin(), sorted_v1.end(),
-                          sorted_v2.begin(), sorted_v2.end(),
-                          std::back_inserter(intersection));
+        sorted_v2.begin(), sorted_v2.end(),
+        std::back_inserter(intersection));
 
     return intersection;
-}
-}
-
-#include <iostream>
-
-
+};
 
 void printPattern(const Colocation& pattern) {
     std::cout << "{ ";
@@ -53,7 +49,7 @@ void Initialize_Itree(IDSNode*& root) {
     root = new IDSNode("ROOT"); // Changed from -1 to string for InstanceId compatibility
 }
 
-IDSNode* AddHeadNode(IDSNode* root, InstanceId s) {
+IDSNode* AddHeadNode(IDSNode* root, instanceID s) {
     // Head node là con trực tiếp của Root
     IDSNode* newNode = new IDSNode(s);
     newNode->parent = root; // Parent là Root
@@ -65,12 +61,12 @@ IDSNode* AddHeadNode(IDSNode* root, InstanceId s) {
     return newNode;
 }
 
-std::vector<InstanceId> GetChildren(IDSNode* currNode, IDSNode* root, const NeighborhoodMgr& neighbors_mgr) {
+std::vector<instanceID> GetChildren(IDSNode* currNode, IDSNode* root, const NeighborhoodMgr& neighbors_mgr) {
     // Lemma 3:
     // 1. If currNode is a head-node (parent is root): Children are BNs(s)
     // 2. Otherwise (non-root): Children are BNs(s) ∩ RS(s)
 
-    std::vector<InstanceId> bns = neighbors_mgr.getBigNeighbors(currNode->instance_id);
+    std::vector<instanceID> bns = neighbors_mgr.getBigNeighbors(currNode->instance_id);
 
     if (currNode->parent == root) {
         // Case 1: Head-node
@@ -78,7 +74,7 @@ std::vector<InstanceId> GetChildren(IDSNode* currNode, IDSNode* root, const Neig
     } else {
         // Case 2: Non-head node
         // Lấy danh sách Right Siblings (RS) của currNode trên cây
-        std::vector<InstanceId> rs;
+        std::vector<instanceID> rs;
         IDSNode* sibling = currNode->right_sibling;
         while (sibling != nullptr) {
             rs.push_back(sibling->instance_id);
@@ -90,8 +86,8 @@ std::vector<InstanceId> GetChildren(IDSNode* currNode, IDSNode* root, const Neig
     }
 }
 
-std::vector<InstanceId> GetClique(IDSNode* currNode, IDSNode* root) {
-    std::vector<InstanceId> clique;
+std::vector<instanceID> GetClique(IDSNode* currNode, IDSNode* root) {
+    std::vector<instanceID> clique;
     IDSNode* node = currNode;
     while (node != nullptr && node != root) {
         clique.push_back(node->instance_id);
@@ -130,7 +126,7 @@ void RemoveAncestors(IDSNode* currNode, IDSNode* root) {
     }
 }
 
-void AddNodes(IDSNode* currNode, const std::vector<InstanceId>& childrenIds) {
+void AddNodes(IDSNode* currNode, const std::vector<instanceID>& childrenIds) {
     IDSNode* lastChild = nullptr;
     
     for (const auto& id : childrenIds) {

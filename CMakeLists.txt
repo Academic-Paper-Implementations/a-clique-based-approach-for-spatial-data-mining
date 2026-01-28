@@ -10,7 +10,7 @@ project ("Clique based")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Set C++17 standard
-set (CMAKE_CXX_STANDARD 17)
+set (CMAKE_CXX_STANDARD 20)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # ==============================================================================
@@ -24,10 +24,11 @@ include_directories ("${CMAKE_SOURCE_DIR}/src/include")
 # Source Files
 # ==============================================================================
 # Find all .cpp files
+#file(GLOB SOURCE_FILES "${CMAKE_SOURCE_DIR}/src/src/*.cpp")
 file(GLOB SOURCE_FILES "${CMAKE_SOURCE_DIR}/src/src/*.cpp")
 
 # ==============================================================================
-# Build Target
+# Build Target - Main
 # ==============================================================================
 add_executable (main ${SOURCE_FILES})
 

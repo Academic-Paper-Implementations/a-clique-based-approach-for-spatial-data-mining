@@ -146,7 +146,7 @@ void NeighborhoodMgr::printResults() const {
     }
 }
 
-std::vector<InstanceId> NeighborhoodMgr::getBigNeighbors(const InstanceId& id) const {
+std::vector<instanceID> NeighborhoodMgr::getBigNeighbors(const instanceID& id) const {
     const SpatialInstance* key = nullptr;
     // Linear search for the instance string ID
     for (const auto& pair : allNeighbors) {
@@ -159,7 +159,7 @@ std::vector<InstanceId> NeighborhoodMgr::getBigNeighbors(const InstanceId& id) c
     if (!key) return {};
 
     const auto& bns = allNeighbors.at(key).BNs;
-    std::vector<InstanceId> res;
+    std::vector<instanceID> res;
     res.reserve(bns.size());
     for (const auto* n : bns) {
         res.push_back(n->id);

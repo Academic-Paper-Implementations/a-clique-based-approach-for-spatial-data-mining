@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <iostream>
 
-IDSTree::IDSTree(const NeighborhoodMgr& neighbors_mgr, const std::vector<Instance>& instances)
+IDSTree::IDSTree(const NeighborhoodMgr& neighbors_mgr, const std::vector<SpatialInstance>& instances)
     : neighbors_mgr_(neighbors_mgr), instances_(instances), root_(nullptr) {
 }
 
@@ -23,8 +23,8 @@ void IDSTree::deleteTree(IDSNode* node) {
 // ==================================================================================
 // ALGORITHM 2: IDS algorithm
 // ==================================================================================
-std::vector<std::vector<InstanceId>> IDSTree::run() {
-    std::vector<std::vector<InstanceId>> Cls; // Result: list of I-cliques
+std::vector<std::vector<instanceID>> IDSTree::run() {
+    std::vector<std::vector<instanceID>> Cls; // Result: list of I-cliques
 
     // ============== Step 1: Initialize_Itree ==============
     Initialize_Itree(root_);
@@ -33,7 +33,7 @@ std::vector<std::vector<InstanceId>> IDSTree::run() {
     // Duyệt qua tất cả instances để tìm các clique bắt đầu bằng s
     // (Trong thực tế có thể tối ưu bằng cách chỉ duyệt các instance có BNs không rỗng)
     for (const auto& instance : instances_) {
-        InstanceId s = instance.id;
+        instanceID s = instance.id;
 
         // ============== Step 3: queue = Initialize_queue() ==============
         std::queue<IDSNode*> queue;
@@ -51,7 +51,7 @@ std::vector<std::vector<InstanceId>> IDSTree::run() {
             queue.pop();
 
             // ============== Step 8: childrenNodes = GetChildren(currNode) ==============
-            std::vector<InstanceId> childrenIds = GetChildren(currNode, root_, neighbors_mgr_);
+            std::vector<instanceID> childrenIds = GetChildren(currNode, root_, neighbors_mgr_);
 
             // ============== Step 9: If IsEmpty(childrenNodes) Then ==============
             if (childrenIds.empty()) {

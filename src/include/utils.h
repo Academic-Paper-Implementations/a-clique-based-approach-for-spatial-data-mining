@@ -14,9 +14,9 @@
  * 
  * @param v1 First vector
  * @param v2 Second vector
- * @return std::vector<InstanceId> The intersection (elements present in both)
+ * @return std::vector<instanceID> The intersection (elements present in both)
  */
-std::vector<InstanceId> getIntersection(const std::vector<InstanceId>& v1, const std::vector<InstanceId>& v2);
+std::vector<instanceID> getIntersection(const std::vector<instanceID>& v1, const std::vector<instanceID>& v2);
 
 
 
@@ -34,18 +34,18 @@ void deleteTree(IDSNode* node);
 void Initialize_Itree(IDSNode*& root);
 
 // Step 4: AddHeadNode(s)
-IDSNode* AddHeadNode(IDSNode* root, InstanceId s);
+IDSNode* AddHeadNode(IDSNode* root, instanceID s);
 
 // Step 8: GetChildren(currNode)
-std::vector<InstanceId> GetChildren(IDSNode* currNode, IDSNode* root, const NeighborhoodMgr& neighbors_mgr);
+std::vector<instanceID> GetChildren(IDSNode* currNode, IDSNode* root, const NeighborhoodMgr& neighbors_mgr);
 
 // Step 10: GetClique(currNode)
-std::vector<InstanceId> GetClique(IDSNode* currNode, IDSNode* root);
+std::vector<instanceID> GetClique(IDSNode* currNode, IDSNode* root);
 
 // Step 11: RemoveAncestors(currNode)
 void RemoveAncestors(IDSNode* currNode, IDSNode* root);
 
 // Step 13: AddNodes(currNode, childrenNodes)
-void AddNodes(IDSNode* currNode, const std::vector<InstanceId>& childrenNodes);
+void AddNodes(IDSNode* currNode, const std::vector<instanceID>& childrenNodes);
 
 #endif // UTILS_H
